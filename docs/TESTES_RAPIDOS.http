@@ -1,0 +1,62 @@
+### Ajuste antes de usar:
+@baseUrl = http://localhost:3000
+@apiKey = troque-por-uma-chave-grande-e-aleatoria
+@accountId = default
+
+### Saúde do backend
+GET {{baseUrl}}/health
+
+### Ver se tem token OAuth salvo
+GET {{baseUrl}}/api/oauth/status?account_id={{accountId}}
+x-api-key: {{apiKey}}
+
+### Trocar authorization code por token OAuth
+POST {{baseUrl}}/api/oauth/exchange
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "account_id": "{{accountId}}",
+  "code": "COLE_AQUI_O_CODIGO_DE_AUTORIZACAO_DA_KOMMO"
+}
+
+### Sincronizar pipelines/status da Kommo para o Supabase
+POST {{baseUrl}}/api/sync/pipelines
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "account_id": "{{accountId}}"
+}
+
+### Ver cache de pipelines/status
+GET {{baseUrl}}/api/sync/pipelines?account_id={{accountId}}
+x-api-key: {{apiKey}}
+
+### Salvar regra para uma etapa de origem
+POST {{baseUrl}}/api/rules/source
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "account_id": "{{accountId}}",
+  "from_pipeline_id": "10436067",
+  "from_status_id": "STATUS_ORIGEM",
+  "allowed_destinations": [
+    { "pipeline_id": "10436067", "status_id": "STATUS_DESTINO_1" },
+    { "pipeline_id": "10436067", "status_id": "STATUS_DESTINO_2" }
+  ]
+}
+
+### Checar se movimento pode
+POST {{baseUrl}}/api/rules/check
+Content-Type: application/json
+x-api-key: {{apiKey}}
+
+{
+  "account_id": "{{accountId}}",
+  "from_pipeline_id": "10436067",
+  "from_status_id": "STATUS_ORIGEM",
+  "to_pipeline_id": "10436067",
+  "to_status_id": "STATUS_DESTINO_1"
+}

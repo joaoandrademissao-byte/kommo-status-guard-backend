@@ -1,0 +1,9 @@
+Substitua SUA_CHAVE pelo valor de WIDGET_API_KEY.
+
+curl -X POST http://localhost:3000/api/sync/pipelines \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: SUA_CHAVE" \
+  -d '{"account_id":"default"}'
+
+curl "http://localhost:3000/api/sync/pipelines?account_id=default" \
+  -H "x-api-key: SUA_CHAVE"
